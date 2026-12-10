@@ -4,7 +4,7 @@ import { seiten } from '../data/seiten';
 const leistungen = seiten.filter((s) => s.typ === 'leistung');
 const wissen = seiten.filter((s) => s.typ === 'wissen' || s.typ === 'person');
 ---
-<footer class="band-petrol">
+<footer class="band-gruen">
   <div class="fuss">
     <div class="stack" style="gap:14px">
       <span class="name">{person.name}</span>
@@ -33,7 +33,7 @@ const wissen = seiten.filter((s) => s.typ === 'wissen' || s.typ === 'person');
   .fuss { max-width: 1240px; margin: 0 auto; padding: 64px var(--rand) 56px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; gap: 40px; }
   .name { font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: -0.03em; color: #fff; }
   nav { display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
-  nav h2 { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0; color: #a9c5c9; margin-bottom: 6px; }
+  nav h2 { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--zitrone); margin-bottom: 6px; }
   nav a { text-decoration: none; color: #e6eff0; }
   nav a:hover { text-decoration: underline; color: #fff; }
   @media (max-width: 900px) { .fuss { grid-template-columns: 1fr 1fr; } }

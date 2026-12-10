@@ -71,7 +71,7 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
 
   <article>
-    <header class="kopfbereich">
+    <header class="kopfbereich band-minze">
       <div class="innen">
         <nav class="pfad" aria-label="Brotkrumen">
           <a href="/">Startseite</a>
@@ -158,7 +158,7 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
       </div>
     </div>
 
-    <section class="band-nebel">
+    <section class="autorband">
       <div class="innen autorbereich">
         <div class="autor">
           <Image src={portrait} alt="Joe Rahn" width={96} height={96} densities={[1, 2, 3]} class="autorbild" />
@@ -196,6 +196,7 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
 </Base>
 
 <style>
+  .kopfbereich { border-radius: 0 0 var(--rund) var(--rund); }
   .kopfbereich .innen { padding-top: 28px; padding-bottom: clamp(40px, 6vw, 72px); }
   .pfad { display: flex; gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--text-leise); margin-bottom: clamp(32px, 5vw, 64px); }
   .pfad a { color: var(--text-leise); }
@@ -203,31 +204,32 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
   .frage { max-width: 22ch; }
   /* Die Antwortleiste ist das Erkennungszeichen der Seite: Frage oben,
      belegte Antwort direkt darunter – so, wie Antwortmaschinen zitieren. */
-  .antwort { border-left: 6px solid var(--bernstein); padding: 4px 0 4px clamp(18px, 2.4vw, 32px); max-width: 74ch; display: flex; flex-direction: column; gap: 14px; }
+  .antwort { background: #fff; border-radius: var(--rund); border-left: 10px solid var(--zitrone); padding: clamp(20px, 2.6vw, 36px); max-width: 76ch; display: flex; flex-direction: column; gap: 14px; }
   .antwort p:first-child { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; color: var(--tinte); }
   .beleg { font-size: 15.5px; color: var(--text-leise); }
   .beleg a { color: var(--text-leise); }
   .portrait { margin: 0; }
-  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 4px; }
+  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 999px 999px var(--rund) var(--rund); }
   .portrait figcaption { font-size: 14.5px; color: var(--text-leise); margin-top: 10px; }
 
   .inhalt { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding-top: 0; align-items: start; }
-  .marginal, .text { border-top: 1.5px solid var(--tinte); padding-top: clamp(28px, 4vw, 48px); }
+  .marginal, .text { padding-top: clamp(40px, 5vw, 72px); }
   .marginal { position: sticky; top: 104px; font-size: 15.5px; display: flex; flex-direction: column; gap: 12px; }
   .marginal strong { font-weight: 600; color: var(--tinte); }
   .marginal ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
   .marginal a { color: var(--text-weich); text-decoration: none; line-height: 1.35; display: block; }
-  .marginal a:hover { color: var(--petrol); text-decoration: underline; }
+  .marginal a:hover { color: var(--gruen); text-decoration: underline; }
   .text { max-width: 68ch; }
   .abschnitt { display: flex; flex-direction: column; gap: 16px; margin-bottom: 56px; scroll-margin-top: 96px; }
   .abschnitt:last-child { margin-bottom: 0; }
   .abschnitt h2 { font-size: clamp(25px, 2.6vw, 34px); line-height: 1.15; font-weight: 650; }
-  .folge { background: var(--petrol-dunkel); color: #e6eff0; border-radius: 14px; padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+  .folge { background: var(--tinte); color: #dcebe8; border-radius: var(--rund); padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
   .folge strong { font-family: var(--display); font-size: 24px; line-height: 1.2; color: #fff; letter-spacing: -0.02em; }
-  .folge:hover { background: var(--tinte); color: #fff; }
+  .folge:hover { background: var(--gruen); color: #fff; }
   .faq { display: flex; flex-direction: column; border-top: 1px solid var(--linie); }
   .frage-antwort { padding: 22px 0; border-bottom: 1px solid var(--linie); display: flex; flex-direction: column; gap: 8px; }
   .frage-antwort h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+  .autorband { background: var(--minze); border-radius: var(--rund); margin: 0 var(--rand); }
   .autorbereich { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: center; padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
   .autor { display: flex; gap: 22px; align-items: center; }
   .autor :global(.autorbild) { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: top; flex: none; }
