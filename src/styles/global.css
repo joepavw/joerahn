@@ -145,4 +145,4 @@ a.zeile:hover strong { color: var(--gruen); text-decoration: underline; text-dec
 :root[data-thema='dunkel'] .hoeren,
 :root[data-thema='dunkel'] .mehr { color: #0a2226; }
 :root[data-thema='dunkel'] .sendung .hoeren,
-:root[data-thema='dunkel'] .haupt .mehr { color: #0a2226; }
+:root[data-thema='dunkel'] .haupt .mehr { color: #0a2226 !important; }
