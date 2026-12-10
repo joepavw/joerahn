@@ -1,24 +1,41 @@
 ---
 import { person } from '../data/site';
 import { seiten } from '../data/seiten';
-const ohneBlog = seiten.filter((s) => s.typ !== 'blog');
+const leistungen = seiten.filter((s) => s.typ === 'leistung');
+const wissen = seiten.filter((s) => s.typ === 'wissen' || s.typ === 'person');
 ---
-<footer>
-  <nav class="seitenlinks" aria-label="Alle Seiten">
-    {ohneBlog.map((s) => <a href={`/${s.slug}/`}>{s.nav}</a>)}
-    <a href="/blog/">Blog</a>
-    <a href="/kontakt/">Kontakt</a>
-  </nav>
+<footer class="band-petrol">
   <div class="fuss">
-    <span>© {person.name} · {person.firmaVoll} · {person.ort}, {person.region}</span>
-    <div class="links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div>
+    <div class="stack" style="gap:14px">
+      <span class="name">{person.name}</span>
+      <p class="klein">{person.rolle}<br />{person.firmaVoll}<br />{person.strasse}, {person.plz} {person.ort}</p>
+      <p class="klein"><a href={`mailto:${person.email}`}>{person.email}</a><br /><a href={`tel:${person.telefon.link}`}>{person.telefon.anzeige}</a></p>
+    </div>
+    <nav aria-label="Leistungen">
+      <h2>Leistungen</h2>
+      {leistungen.map((s) => <a href={`/${s.slug}/`}>{s.nav}</a>)}
+    </nav>
+    <nav aria-label="Hintergrund">
+      <h2>Hintergrund</h2>
+      {wissen.map((s) => <a href={`/${s.slug}/`}>{s.nav}</a>)}
+      <a href="/blog/">Blog</a>
+      <a href="/kontakt/">Kontakt</a>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <h2>Rechtliches</h2>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
   </div>
 </footer>
 
 <style>
-  footer { border-top: 1px solid var(--linie); }
-  .seitenlinks { max-width: 1200px; margin: 0 auto; padding: 28px 24px 0; display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: 16px; font-weight: 600; }
-  .seitenlinks a { color: var(--text); }
-  .fuss { max-width: 1200px; margin: 0 auto; padding: 20px 24px 28px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--text-leise); }
-  .links { display: flex; gap: 20px; }
+  .fuss { max-width: 1240px; margin: 0 auto; padding: 64px var(--rand) 56px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; gap: 40px; }
+  .name { font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: -0.03em; color: #fff; }
+  nav { display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+  nav h2 { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0; color: #a9c5c9; margin-bottom: 6px; }
+  nav a { text-decoration: none; color: #e6eff0; }
+  nav a:hover { text-decoration: underline; color: #fff; }
+  @media (max-width: 900px) { .fuss { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .fuss { grid-template-columns: 1fr; } }
 </style>

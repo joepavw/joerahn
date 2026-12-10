@@ -12,15 +12,16 @@ const schema = { '@context': 'https://schema.org', '@graph': [
 <Base title="Kontakt zu Joe Rahn: E-Mail, Telefon, Anschrift" description="So erreichen Sie Joe Rahn: per E-Mail an mail@joerahn.com oder telefonisch. Anfragen zu GEO/AEO-Beratung, Podcasts, Fachtexten und Sprecheraufträgen.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
   <div class="innen stack" style="gap:28px">
-    <span class="eyebrow">Kontakt</span>
-    <h1 class="h2">Wie erreiche ich Joe Rahn?</h1>
-    <p class="gross">Am schnellsten per E-Mail. Schreiben Sie kurz, worum es geht – Beratung, Podcast, Fachtext oder Sprecherauftrag – und bis wann Sie eine Antwort brauchen.</p>
-    <div class="karten">
-      <a class="karte" href={`mailto:${person.email}`}><span class="klein weich">E-Mail</span><strong>{person.email}</strong></a>
-      <a class="karte" href={`tel:${person.telefon.link}`}><span class="klein weich">Telefon</span><strong>{person.telefon.anzeige}</strong></a>
-      <div class="karte"><span class="klein weich">Anschrift</span><strong>{person.firma}</strong><span>{person.strasse}<br />{person.plz} {person.ort}</span></div>
+    <h1 class="h1">Wie erreiche ich Joe Rahn?</h1>
+    <p class="gross spalte">Am schnellsten per E-Mail. Schreiben Sie kurz, worum es geht – Beratung, Podcast, Fachtext oder Sprecherauftrag – und bis wann Sie eine Antwort brauchen.</p>
+    <div class="zeilen">
+      <a class="zeile" href={`mailto:${person.email}`}><span class="weich">E-Mail</span><strong>{person.email}</strong></a>
+      <a class="zeile" href={`tel:${person.telefon.link}`}><span class="weich">Telefon</span><strong>{person.telefon.anzeige}</strong></a>
+      <div class="zeile"><span class="weich">Anschrift</span><span><strong>{person.firma}</strong><br />{person.strasse}, {person.plz} {person.ort}</span></div>
     </div>
-    <p class="klein weich">Diese Seite hat bewusst kein Kontaktformular: So werden keine Daten über ein Formular verarbeitet, und Ihre Nachricht landet direkt in meinem Postfach. Hinweise zum Umgang mit Ihren Daten finden Sie in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+    <p class="klein weich spalte">Diese Seite hat bewusst kein Kontaktformular: So werden keine Daten über ein Formular verarbeitet, und Ihre Nachricht landet direkt in meinem Postfach. Hinweise zum Umgang mit Ihren Daten finden Sie in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
   </div>
 </Base>
-<style>.gross { font-size: 20px; color: var(--text-weich); }</style>
+<style>.gross { font-size: 21px; color: var(--text-weich); }
+  .zeile { grid-template-columns: 160px 1fr; }
+  @media (max-width: 760px) { .zeile { grid-template-columns: 1fr; } }</style>

@@ -18,7 +18,6 @@ export interface Seite {
   teaser: string;
   title: string;
   description: string;
-  eyebrow: string;
   h1: string;
   kurz: string;
   abschnitte: Abschnitt[];
@@ -40,7 +39,6 @@ export const seiten: Seite[] = [
     teaser: 'Marken in Google und in KI-Antworten auffindbar und zitierbar machen.',
     title: 'GEO/AEO-Beratung: in KI-Antworten gefunden werden | Joe Rahn',
     description: 'Joe Rahn berät Marken zu GEO und AEO: Audit, zitierbare Inhalte, strukturierte Daten und Messung der Sichtbarkeit in ChatGPT, Gemini, Perplexity und Google.',
-    eyebrow: 'GEO/AEO-Beratung',
     h1: 'Wie wird meine Marke in ChatGPT, Gemini und Google-KI-Antworten genannt?',
     kurz: 'KI-Systeme nennen Marken, die sie eindeutig erkennen und deren Aussagen sie belegen können. Ich prüfe, wie Ihre Marke heute in KI-Antworten und in der Google-Suche erscheint, und baue die Grundlagen dafür auf: klare Angaben zu Unternehmen und Personen, Inhalte, die Fragen direkt beantworten, saubere strukturierte Daten und Quellen, die man nachprüfen kann. Eine Garantie, zitiert zu werden, gibt es nicht – aber die Voraussetzungen lassen sich gezielt schaffen und messen.',
     abschnitte: [
@@ -90,7 +88,6 @@ export const seiten: Seite[] = [
     teaser: 'Strategie, Suchmaschinenoptimierung, Kampagnen und Auswertung aus einer Hand.',
     title: 'Online-Marketing-Beratung: Strategie, SEO, Auswertung | Joe Rahn',
     description: 'Online-Marketing mit Joe Rahn: Markt- und Wettbewerbsanalyse, Suchmaschinenoptimierung, Kampagnen, Newsletter, Social Media und nachvollziehbare Auswertung.',
-    eyebrow: 'Online-Marketing',
     h1: 'Was leistet ein Online-Marketing-Berater für mein Unternehmen?',
     kurz: 'Ich analysiere Markt und Wettbewerb, entwickle ein Online-Marketing-Konzept und setze es um oder begleite Ihr Team dabei: Suchmaschinenoptimierung und -werbung, Newsletter, Social Media, Shop- und Produktdarstellung. Jede Maßnahme bekommt ein Ziel und eine Kennzahl, an der Sie den Erfolg ablesen können. Ich arbeite freiberuflich, auf Wunsch auch als Interim-Kraft auf Zeit.',
     abschnitte: [
@@ -138,7 +135,6 @@ export const seiten: Seite[] = [
     teaser: 'Welche Aufgaben ein Online-Marketing-Manager übernimmt – der Überblick.',
     title: 'Aufgabenfelder des Online-Marketing-Managers | Joe Rahn',
     description: 'Was macht ein Online-Marketing-Manager? Die Aufgabenfelder im Überblick: Analyse, Konzept, SEO und SEA, Newsletter, Social Media, Auswertung und Budget.',
-    eyebrow: 'Berufsbild',
     h1: 'Welche Aufgaben hat ein Online-Marketing-Manager?',
     kurz: 'Ein Online-Marketing-Manager plant, steuert und bewertet alle Werbe- und Kommunikationsmaßnahmen eines Unternehmens im Internet. Dazu gehören Markt- und Wettbewerbsanalysen, Suchmaschinenoptimierung und -werbung, Newsletter, Social Media, die Darstellung von Produkten im Web sowie die Erfolgskontrolle mit Analyse-Werkzeugen. Häufig trägt er auch die Verantwortung für das Budget.',
     abschnitte: [
@@ -197,7 +193,6 @@ export const seiten: Seite[] = [
     teaser: 'Geschäftsentwicklung mit den Mitteln des Internets: Strategie, Website, Abläufe.',
     title: 'Web Business Management: Online-Strategie und Umsetzung | Joe Rahn',
     description: 'Was macht ein Web Business Manager? Joe Rahn entwickelt Online-Strategien, erschließt neue Zielgruppen und optimiert Websites auf Leistung, Bedienbarkeit und Abschlüsse.',
-    eyebrow: 'Web Business Management',
     h1: 'Was macht ein Web Business Manager?',
     kurz: 'Ein Web Business Manager entwickelt das Geschäft eines Unternehmens mit den Mitteln des Internets weiter. Er beobachtet Markt und Wettbewerber, entwickelt eine Online-Strategie, erschließt neue Geschäftsfelder und Zielgruppen, verbessert Abläufe und optimiert Websites auf Ladezeit, Bedienbarkeit und Abschlussrate. Ich übernehme diese Rolle als Berater, Coach oder Projektleiter.',
     abschnitte: [
@@ -240,7 +235,6 @@ export const seiten: Seite[] = [
     teaser: 'Online-Strategie, Website-Optimierung, Marketing, Projektleitung, Bericht.',
     title: 'Aufgabenfelder des Web Business Managers | Joe Rahn',
     description: 'Die Aufgabenfelder eines Web Business Managers im Überblick: Online-Strategie, Website-Optimierung, Online-Marketing, Projektleitung und Berichtswesen.',
-    eyebrow: 'Berufsbild',
     h1: 'Welche Aufgabenfelder hat ein Web Business Manager?',
     kurz: 'Fünf Felder gehören zum Kern: Online-Strategie, Website-Optimierung, Online-Marketing, Projektleitung und Berichtswesen. Der Web Business Manager erkennt, was Zielgruppen im Netz brauchen, leitet daraus Maßnahmen ab, setzt sie mit Budgetverantwortung um und belegt das Ergebnis mit Zahlen.',
     abschnitte: [
@@ -290,7 +284,6 @@ export const seiten: Seite[] = [
     teaser: 'Fachwissen zu Ernährung, Darmgesundheit und Verhalten von Hund und Katze.',
     title: 'Tierernährung & Verhalten bei Hund und Katze | Joe Rahn',
     description: 'Joe Rahn ist Tierpsychologe, Diätetiker und Ernährungsberater für Hunde und Katzen. Beratung für Halter, fachliche Prüfung von Inhalten für Marken.',
-    eyebrow: 'Tierernährung & Verhalten',
     h1: 'Wobei hilft ein Tierpsychologe und Ernährungsberater für Hunde und Katzen?',
     kurz: 'Ich berate Halter, wenn Fütterung oder Verhalten Fragen aufwerfen, und ich prüfe für Marken und Redaktionen, ob Aussagen über Futter und Tiergesundheit fachlich stimmen. Meine Grundlage sind Ausbildungen in Tierpsychologie, Diätetik und Tierernährungsberatung sowie Fortbildungen zu Mikrobiomforschung, Entgiftungstherapien und Allergiediagnostik. Eine tierärztliche Untersuchung ersetze ich nicht.',
     abschnitte: [
@@ -337,7 +330,6 @@ export const seiten: Seite[] = [
     teaser: 'Napfgespräche und weitere Formate: Recherche, Interviews, Fachartikel.',
     title: 'Podcasts & Journalismus: Napfgespräche und mehr | Joe Rahn',
     description: 'Joe Rahn ist Host der „Napfgespräche“ und weiterer Tier-Podcasts. Er recherchiert, interviewt und schreibt Fachartikel zu Tierhaltung, Ernährung und Gesundheit.',
-    eyebrow: 'Podcasts & Journalismus',
     h1: 'Welche Podcasts moderiert Joe Rahn – und wie arbeitet er journalistisch?',
     kurz: 'Ich moderiere mehrere Podcast-Reihen über Tiere, darunter „Napfgespräche“ (mit Sabine Thöne-Groß, über 100 Folgen), „Betreutes Füttern“ und das „Greenologen Petpanel“. Journalismus verstehe ich als Aufklärung: komplexe Zusammenhänge aus Tierhaltung, Ernährung und Gesundheit verständlich machen, Quellen offenlegen, Missstände benennen und Alternativen zeigen.',
     abschnitte: [
@@ -386,7 +378,6 @@ export const seiten: Seite[] = [
     teaser: 'Erklärvideos, Werbung, Hörbücher, Telefonansagen – aus dem eigenen Studio.',
     title: 'Sprecher & Hörbuchsprecher: Voice-Over aus dem eigenen Studio | Joe Rahn',
     description: 'Joe Rahn spricht Erklärvideos, Dokumentationen, Werbespots, Hörbücher und Telefonansagen: dialektfrei, klar und tief. Aufnahme in Studioqualität.',
-    eyebrow: 'Sprecher & Hörbuch',
     h1: 'Für welche Projekte kann ich Joe Rahn als Sprecher buchen?',
     kurz: 'Ich spreche Erklärvideos, Dokumentationen, Werbespots, E-Learnings, Hörbücher, Hörspiele, Telefonansagen und Audioguides – mit dialektfreier, klarer, tiefer Stimme. Aufgenommen wird im eigenen Studio. Sie erhalten eine fertige Audiodatei einschließlich der Nutzungsrechte, auf Wunsch mit Musik unterlegt.',
     abschnitte: [
@@ -430,7 +421,6 @@ export const seiten: Seite[] = [
     teaser: 'Fachwissen, Werkzeuge, Sprachen und Arbeitsweise im Überblick.',
     title: 'Kompetenzen von Joe Rahn: Online, Tierernährung, Stimme',
     description: 'Die Kompetenzen von Joe Rahn im Überblick: Online-Strategie und KI-Sichtbarkeit, Tierernährung und Verhalten, Journalismus, Sprechen, Lehre.',
-    eyebrow: 'Kompetenzen',
     h1: 'Welche Kompetenzen bringt Joe Rahn mit?',
     kurz: 'Ich verbinde vier Felder: Online-Geschäft und Marketing, Fachwissen über Ernährung und Verhalten von Hunden und Katzen, journalistisches Arbeiten und die Arbeit als Sprecher. Dazu kommen betriebswirtschaftliches Grundwissen, technisches Verständnis für Web-Anwendungen und Erfahrung in der Lehre.',
     abschnitte: [
@@ -491,7 +481,6 @@ export const seiten: Seite[] = [
     teaser: 'Werdegang, Ausbildung und heutige Tätigkeiten von Joe Rahn.',
     title: 'Über Joe Rahn: Werdegang, Ausbildung, Tätigkeiten',
     description: 'Joe Rahn (Joachim Rahn) aus Hesel in Ostfriesland: GEO/AEO-Stratege, Journalist, Podcaster, Tierpsychologe, Diätetiker und Sprecher. Werdegang und Ausbildung.',
-    eyebrow: 'Über mich',
     h1: 'Wer ist Joe Rahn?',
     kurz: 'Joe Rahn (bürgerlich Joachim Rahn) ist GEO/AEO-Stratege, Journalist und Podcaster aus Hesel in Ostfriesland. Er ist Geschäftsführer der Pet & VoiceWorker UG (haftungsbeschränkt), führt die Agentur Pawthority für Heimtiermarken im deutschsprachigen Raum, moderiert den Podcast „Napfgespräche“ und arbeitet als Sprecher. Er ist ausgebildeter Tierpsychologe, Diätetiker und Ernährungsberater für Hunde und Katzen.',
     abschnitte: [
@@ -555,7 +544,6 @@ export const seiten: Seite[] = [
     teaser: 'Was aus der Sprachsuche wurde – und was Websites daraus lernen können.',
     title: 'Von „Ok Google“ zur KI-Antwort: Was Voice Search verändert hat | Joe Rahn',
     description: 'Die Sprachsuche hat SEO auf ganze Fragen ausgerichtet. Heute beantworten KI-Systeme diese Fragen. Was 2017 galt, was geblieben ist und was neu dazukommt.',
-    eyebrow: 'Blog',
     h1: 'Wie hat Voice Search die Suchmaschinenoptimierung verändert?',
     kurz: 'Die Sprachsuche hat die Optimierung von einzelnen Suchwörtern auf ganze Fragen verschoben. Wer spricht, fragt in Sätzen und erwartet genau eine Antwort. Dieselbe Logik gilt heute für KI-Systeme wie ChatGPT oder Gemini. Was damals half – klare Antworten, strukturierte Daten, gepflegte Unternehmensangaben, schnelle mobile Seiten –, ist heute die Grundlage, um in KI-Antworten vorzukommen.',
     abschnitte: [
@@ -608,7 +596,6 @@ export const seiten: Seite[] = [
     teaser: 'Warum Social Media in Unternehmen am Personal scheitert – und was hilft.',
     title: 'Social Media im Unternehmen: Woran es am häufigsten scheitert | Joe Rahn',
     description: 'Nicht die Technik, sondern Zeit und Personal bremsen Social Media in Unternehmen. Wie Sie mit wenig Aufwand verlässlich präsent bleiben.',
-    eyebrow: 'Blog',
     h1: 'Warum scheitert Social Media in vielen Unternehmen am Personal?',
     kurz: 'Social Media scheitert selten an der Technik, sondern daran, dass niemand dauerhaft Zeit dafür hat. Schon 2016 nannte eine Umfrage des Digitalverbands Bitkom den personellen Aufwand als größte Hürde. Daran hat sich wenig geändert. Die Lösung ist kein zusätzlicher Kanal, sondern ein kleiner, fester Ablauf: wenige Kanäle, klare Zuständigkeit, wiederverwendbare Inhalte.',
     abschnitte: [

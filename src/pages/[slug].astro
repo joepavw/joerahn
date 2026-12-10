@@ -75,38 +75,48 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
       <div class="innen">
         <nav class="pfad" aria-label="Brotkrumen">
           <a href="/">Startseite</a>
-          {istBlog && <><span aria-hidden="true">›</span><a href="/blog/">Blog</a></>}
-          <span aria-hidden="true">›</span><span aria-current="page">{seite.nav}</span>
+          {istBlog && <><span aria-hidden="true">/</span><a href="/blog/">Blog</a></>}
+          <span aria-hidden="true">/</span><span aria-current="page">{seite.nav}</span>
         </nav>
         <div class={istPerson ? 'kopf-raster mit-bild' : 'kopf-raster'}>
-          <div class="stack" style="gap:20px">
-            <span class="eyebrow">{seite.eyebrow}</span>
-            <h1>{seite.h1}</h1>
-            {istBlog && seite.datum && (
-              <p class="klein weich">
-                Von <a href="/ueber-mich/">{person.name}</a> · Erstveröffentlichung <time datetime={seite.datum}>{datumText(seite.datum)}</time> · vollständig überarbeitet am <time datetime={standIso}>{datumText(standIso)}</time>
-              </p>
-            )}
-            <div class="kurz">
-              <strong>Kurz gesagt</strong>
+          <div class="stack" style="gap:28px">
+            <h1 class="h1 frage">{seite.h1}</h1>
+            <div class="antwort">
               <p>{seite.kurz}</p>
+              <p class="beleg">
+                {istBlog && seite.datum
+                  ? <>Von <a href="/ueber-mich/">{person.name}</a>, erstmals veröffentlicht am <time datetime={seite.datum}>{datumText(seite.datum)}</time>, vollständig überarbeitet am <time datetime={standIso}>{datumText(standIso)}</time></>
+                  : <>Antwort von <a href="/ueber-mich/">{person.name}</a>, Stand {stand}</>}
+              </p>
             </div>
             {!istBlog && (
               <div class="knoepfe">
-                <a href="/kontakt/" class="btn btn-navy">Anfrage stellen</a>
-                <a href={`tel:${person.telefon.link}`} class="btn btn-outline">{person.telefon.anzeige}</a>
+                <a href="/kontakt/" class="btn btn-voll">Anfrage stellen</a>
+                <a href={`tel:${person.telefon.link}`} class="btn btn-rand">{person.telefon.anzeige}</a>
               </div>
             )}
           </div>
-          {istPerson && <Image src={portrait} alt="Porträt von Joe Rahn" class="bild kopfbild" widths={[400, 700]} sizes="(max-width: 900px) 92vw, 420px" loading="eager" />}
+          {istPerson && (
+            <figure class="portrait">
+              <Image src={portrait} alt="Porträt von Joe Rahn" widths={[400, 700]} sizes="(max-width: 900px) 92vw, 400px" loading="eager" />
+              <figcaption>Joe Rahn, Hesel in Ostfriesland</figcaption>
+            </figure>
+          )}
         </div>
       </div>
     </header>
 
-    <section class="band-weiss">
-      <div class="innen text">
-        {seite.abschnitte.map((a) => (
-          <section class="abschnitt">
+    <div class="innen inhalt">
+      <aside class="marginal" aria-label="Auf dieser Seite">
+        <strong>Auf dieser Seite</strong>
+        <ol>
+          {seite.abschnitte.map((a, i) => <li><a href={`#a${i + 1}`}>{a.h}</a></li>)}
+          {seite.faq.length > 0 && <li><a href="#fragen">Häufige Fragen</a></li>}
+        </ol>
+      </aside>
+      <div class="text">
+        {seite.abschnitte.map((a, i) => (
+          <section class="abschnitt" id={`a${i + 1}`}>
             <h2>{a.h}</h2>
             {a.p?.map((absatz) => <p>{absatz}</p>)}
             {a.liste && <ul class="punktliste">{a.liste.map((l) => <li><span>{l}</span></li>)}</ul>}
@@ -116,11 +126,11 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
           <section class="abschnitt">
             <h2>Aktuelle Folge der Napfgespräche</h2>
             {folge ? (
-              <div class="folge">
-                <span class="klein"><time datetime={folge.datumIso}>{folge.datum}</time>{folge.dauer && ` · ${folge.dauer}`}</span>
-                <h3>{folge.titel}</h3>
-                <p class="klein"><a href={folge.link} rel="noopener" target="_blank">Folge anhören</a> · <a href="https://napfgespraeche.podigee.io/" rel="noopener" target="_blank">Alle Folgen</a></p>
-              </div>
+              <a class="folge" href={folge.link} rel="noopener" target="_blank">
+                <span class="klein"><time datetime={folge.datumIso}>{folge.datum}</time>{folge.dauer && `, ${folge.dauer}`}</span>
+                <strong>{folge.titel}</strong>
+                <span class="klein">Folge bei Podigee anhören</span>
+              </a>
             ) : (
               <p><a href="https://napfgespraeche.podigee.io/" rel="noopener" target="_blank">Zu den Folgen der Napfgespräche</a></p>
             )}
@@ -132,55 +142,51 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
             <ul class="punktliste">{seite.quellen.map((q) => <li><a href={q.url} rel="noopener nofollow" target="_blank">{q.t}</a></li>)}</ul>
           </section>
         )}
+        {seite.faq.length > 0 && (
+          <section class="abschnitt" id="fragen">
+            <h2>Häufige Fragen</h2>
+            <div class="faq">
+              {seite.faq.map((f) => (
+                <div class="frage-antwort">
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
-    </section>
+    </div>
 
-    {seite.faq.length > 0 && (
-      <section>
-        <div class="innen text">
-          <h2 class="h2 klein-h2">Häufige Fragen</h2>
-          <div class="faq">
-            {seite.faq.map((f) => (
-              <div class="frage">
-                <h3>{f.q}</h3>
-                <p>{f.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    )}
-
-    <section class="band-sand">
+    <section class="band-nebel">
       <div class="innen autorbereich">
         <div class="autor">
-          <Image src={portrait} alt="Joe Rahn" width={88} height={88} densities={[1, 2, 3]} class="autorbild" />
+          <Image src={portrait} alt="Joe Rahn" width={96} height={96} densities={[1, 2, 3]} class="autorbild" />
           <div class="stack" style="gap:4px">
             <span class="klein weich">Text und fachliche Verantwortung</span>
             <strong class="autorname"><a href="/ueber-mich/">{person.name}</a></strong>
-            <span class="klein">GEO/AEO-Stratege, Journalist, Tierpsychologe und Diätetiker · {person.ort}</span>
-            <span class="klein weich">Stand: {stand}</span>
+            <span class="klein">GEO/AEO-Stratege, Journalist, Tierpsychologe und Diätetiker aus {person.ort}</span>
           </div>
         </div>
-        <div class="stack" style="gap:12px">
-          <h2 class="h2 klein-h2">Sprechen wir darüber</h2>
+        <div class="stack" style="gap:14px">
+          <h2 class="h2">Sprechen wir darüber</h2>
           <p class="weich">Schreiben Sie kurz, worum es geht. Sie erhalten eine persönliche Antwort.</p>
           <div class="knoepfe">
-            <a href={`mailto:${person.email}`} class="btn btn-navy">{person.email}</a>
-            <a href={`tel:${person.telefon.link}`} class="btn btn-outline">{person.telefon.anzeige}</a>
+            <a href={`mailto:${person.email}`} class="btn btn-voll">{person.email}</a>
+            <a href={`tel:${person.telefon.link}`} class="btn btn-rand">{person.telefon.anzeige}</a>
           </div>
         </div>
       </div>
     </section>
 
     <section>
-      <div class="innen stack" style="gap:24px">
-        <h2 class="h2 klein-h2">Das könnte Sie auch interessieren</h2>
-        <div class="karten">
+      <div class="innen stack" style="gap:28px">
+        <h2 class="h2">Weiterlesen</h2>
+        <div class="zeilen">
           {verwandt.map((v) => (
-            <a href={`/${v.slug}/`} class="karte">
+            <a href={`/${v.slug}/`} class="zeile">
               <strong>{v.nav}</strong>
-              <span class="klein weich">{v.teaser}</span>
+              <span class="weich">{v.teaser}</span>
             </a>
           ))}
         </div>
@@ -190,34 +196,48 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
 </Base>
 
 <style>
-  .kopfbereich .innen { padding-top: 32px; }
-  .pfad { display: flex; gap: 8px; flex-wrap: wrap; font-size: 15px; color: var(--text-leise); margin-bottom: 28px; }
-  .kopf-raster.mit-bild { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .kopf-raster:not(.mit-bild) { max-width: 860px; }
-  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; color: var(--navy); }
-  .kurz { background: #fff; border: 1px solid var(--linie); border-left: 5px solid var(--akzent); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; }
-  .kurz strong { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--akzent-dunkel); }
-  .kurz p { font-size: 19px; }
-  .kopf-raster :global(.kopfbild) { aspect-ratio: 4 / 5; height: auto; max-height: 520px; }
-  .text > * { max-width: 860px; }
-  .abschnitt { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+  .kopfbereich .innen { padding-top: 28px; padding-bottom: clamp(40px, 6vw, 72px); }
+  .pfad { display: flex; gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--text-leise); margin-bottom: clamp(32px, 5vw, 64px); }
+  .pfad a { color: var(--text-leise); }
+  .kopf-raster.mit-bild { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .frage { max-width: 22ch; }
+  /* Die Antwortleiste ist das Erkennungszeichen der Seite: Frage oben,
+     belegte Antwort direkt darunter – so, wie Antwortmaschinen zitieren. */
+  .antwort { border-left: 6px solid var(--bernstein); padding: 4px 0 4px clamp(18px, 2.4vw, 32px); max-width: 74ch; display: flex; flex-direction: column; gap: 14px; }
+  .antwort p:first-child { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; color: var(--tinte); }
+  .beleg { font-size: 15.5px; color: var(--text-leise); }
+  .beleg a { color: var(--text-leise); }
+  .portrait { margin: 0; }
+  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 4px; }
+  .portrait figcaption { font-size: 14.5px; color: var(--text-leise); margin-top: 10px; }
+
+  .inhalt { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding-top: 0; align-items: start; }
+  .marginal, .text { border-top: 1.5px solid var(--tinte); padding-top: clamp(28px, 4vw, 48px); }
+  .marginal { position: sticky; top: 104px; font-size: 15.5px; display: flex; flex-direction: column; gap: 12px; }
+  .marginal strong { font-weight: 600; color: var(--tinte); }
+  .marginal ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .marginal a { color: var(--text-weich); text-decoration: none; line-height: 1.35; display: block; }
+  .marginal a:hover { color: var(--petrol); text-decoration: underline; }
+  .text { max-width: 68ch; }
+  .abschnitt { display: flex; flex-direction: column; gap: 16px; margin-bottom: 56px; scroll-margin-top: 96px; }
   .abschnitt:last-child { margin-bottom: 0; }
-  .abschnitt h2 { font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); line-height: 1.2; color: var(--navy); }
-  .abschnitt .punktliste li { font-size: 17.5px; }
-  .folge { background: var(--navy); color: #eef0e6; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
-  .folge h3 { font-family: var(--serif); font-size: 23px; line-height: 1.25; color: #fff; }
-  .folge a { color: var(--akzent-hell); text-decoration: underline; }
-  .klein-h2 { font-size: clamp(26px, 3.2vw, 36px); }
-  .faq { display: flex; flex-direction: column; margin-top: 16px; }
-  .frage { padding: 20px 0; border-top: 1px solid var(--linie-weich); display: flex; flex-direction: column; gap: 6px; }
-  .frage h3 { font-size: 20px; color: var(--navy); }
-  .autorbereich { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px; align-items: center; }
-  .autor { display: flex; gap: 20px; align-items: center; }
-  .autor :global(.autorbild) { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: top; flex: none; }
-  .autorname { font-family: var(--serif); font-size: 22px; }
-  .autorname a { color: var(--navy); }
-  @media (max-width: 860px) {
+  .abschnitt h2 { font-size: clamp(25px, 2.6vw, 34px); line-height: 1.15; font-weight: 650; }
+  .folge { background: var(--petrol-dunkel); color: #e6eff0; border-radius: 14px; padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+  .folge strong { font-family: var(--display); font-size: 24px; line-height: 1.2; color: #fff; letter-spacing: -0.02em; }
+  .folge:hover { background: var(--tinte); color: #fff; }
+  .faq { display: flex; flex-direction: column; border-top: 1px solid var(--linie); }
+  .frage-antwort { padding: 22px 0; border-bottom: 1px solid var(--linie); display: flex; flex-direction: column; gap: 8px; }
+  .frage-antwort h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+  .autorbereich { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: center; padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
+  .autor { display: flex; gap: 22px; align-items: center; }
+  .autor :global(.autorbild) { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: top; flex: none; }
+  .autorname { font-family: var(--display); font-size: 26px; letter-spacing: -0.02em; }
+  .autorname a { color: var(--tinte); text-decoration: none; }
+  .autorname a:hover { text-decoration: underline; }
+  @media (max-width: 900px) {
     .kopf-raster.mit-bild { grid-template-columns: 1fr; }
-    .kopf-raster :global(.kopfbild) { aspect-ratio: 1 / 1; max-width: 360px; }
+    .portrait { max-width: 340px; }
+    .inhalt { grid-template-columns: 1fr; }
+    .marginal { position: static; padding-bottom: 8px; }
   }
 </style>
