@@ -99,3 +99,48 @@ a.zeile:hover strong { color: var(--gruen); text-decoration: underline; text-dec
 
 @media (max-width: 640px) { body { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a.zeile { transition: none; } }
+
+/* Dunkle Fassung: Nacht an der Küste. Eingeschaltet über thema in
+   src/data/site.ts. Es werden nur Farben überschrieben, kein Layout. */
+:root[data-thema='dunkel'] {
+  --papier: #071a1d;
+  --minze: #0e2a2e;
+  --minze-tief: #1f4045;
+  --tinte: #ffffff;
+  --text: #d3e4e1;
+  --text-weich: #a9c2be;
+  --text-leise: #8fadaa;
+  --gruen: #63d6c2;
+  --linie: #1f4045;
+  --satt: #0a3532;
+  --satt-tief: #051f20;
+}
+:root[data-thema='dunkel'] .kopf { background: rgba(7, 26, 29, 0.9); }
+:root[data-thema='dunkel'] .zeichen path { fill: #ffd84d; }
+:root[data-thema='dunkel'] .zeichen rect { fill: #071a1d; }
+:root[data-thema='dunkel'] .kontakt,
+:root[data-thema='dunkel'] .btn-voll { background: var(--zitrone); color: #0a2226; }
+:root[data-thema='dunkel'] .kontakt:hover,
+:root[data-thema='dunkel'] .btn-voll:hover { background: #fff; color: #0a2226; }
+:root[data-thema='dunkel'] .btn-rand:hover,
+:root[data-thema='dunkel'] .btn-rand-hell:hover,
+:root[data-thema='dunkel'] .btn-hell:hover { background: #fff; color: #0a2226; }
+:root[data-thema='dunkel'] .band-gruen,
+:root[data-thema='dunkel'] .sendung,
+:root[data-thema='dunkel'] .folge { background: #0e2a2e; }
+:root[data-thema='dunkel'] .sendung { border: 1px solid var(--linie); }
+:root[data-thema='dunkel'] .antwort { background: #0e2a2e; color: var(--text); }
+:root[data-thema='dunkel'] .antwort p:first-child { color: #fff; }
+:root[data-thema='dunkel'] .eingabe { color: #0a2226; }
+:root[data-thema='dunkel'] .band-minze a.zeile:hover { background: #163a3f; }
+:root[data-thema='dunkel'] .haupt { background: #0f4a43; }
+:root[data-thema='dunkel'] .haupt:hover { background: #136055; }
+:root[data-thema='dunkel'] .strahl { opacity: 0.4; }
+:root[data-thema='dunkel'] .start { background: radial-gradient(120% 90% at 58% 100%, #0f4a43 0%, #0a3532 45%, #061f21 100%); }
+:root[data-thema='dunkel'] .hinweis { background: #2a2410; }
+:root[data-thema='dunkel'] .sprung { background: var(--zitrone); color: #0a2226; }
+:root[data-thema='dunkel'] .burger { border-color: #fff; color: #fff; }
+:root[data-thema='dunkel'] footer.band-gruen { border-top: 1px solid var(--linie); background: #051517; }
+:root[data-thema='dunkel'] .btn-hell,
+:root[data-thema='dunkel'] .hoeren,
+:root[data-thema='dunkel'] .mehr { color: #0a2226; }

@@ -75,3 +75,8 @@ export const fakten = [
   { t: 'Ausbildung', d: 'Tierpsychologie, Diätetik und Tierernährungsberatung; Informationselektroniker, Studium der Nachrichtentechnik (FH)' },
   { t: 'Sprachen', d: 'Deutsch (Muttersprache), Englisch (fließend)' },
 ];
+
+// Erscheinungsbild der ganzen Seite: 'hell' oder 'dunkel'. Die Farben beider
+// Fassungen stehen in src/styles/global.css. Zum Ausprobieren lässt sich der
+// Wert beim Bauen überschreiben: THEMA=dunkel npm run build
+export const thema: 'hell' | 'dunkel' = process.env.THEMA === 'dunkel' ? 'dunkel' : 'hell';
