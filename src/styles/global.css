@@ -2,12 +2,14 @@
 @import '@fontsource-variable/bricolage-grotesque/wght.css';
 @import '@fontsource-variable/instrument-sans/wght.css';
 
-/* Farben: Weiß, helle Minze als Fläche, Seegrün als Markenfarbe, Zitrone nur
-   als Signal (Antwortleiste, Fokus, Hervorhebung). Keine weiteren Farben. */
+/* Farben: sattes Seegrün als Fläche im Einstieg, Weiß für Inhalt, Zitrone nur
+   als Signal (Knopf, Antwortleiste, Fokus). Keine weiteren Farben. */
 :root {
   --papier: #ffffff;
-  --minze: #e4f6f0;
-  --minze-tief: #c5ebdd;
+  --minze: #eef4f2;
+  --minze-tief: #d5e3df;
+  --satt: #00695d;
+  --satt-tief: #00544a;
   --tinte: #0a2226;
   --text: #1a3035;
   --text-weich: #45605f;
@@ -49,10 +51,13 @@ p { text-wrap: pretty; margin: 0; }
 .band-minze .zeile { border-bottom-color: var(--minze-tief); }
 .band-minze a.zeile:hover { background: #fff; }
 .band-gruen { background: var(--tinte); color: #dcebe8; }
+.band-farbe { background: var(--satt); color: #e6f5f1; }
+.band-farbe h1, .band-farbe h2 { color: #fff; }
+.band-farbe a:not(.btn) { color: #fff; }
 .band-gruen h2, .band-gruen h3 { color: #fff; }
 .band-gruen a:not(.btn) { color: #fff; }
 
-.h1 { font-size: clamp(38px, 5.4vw, 76px); line-height: 1; font-weight: 750; letter-spacing: -0.035em; text-wrap: pretty; }
+.h1 { font-size: clamp(38px, 5.4vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; text-wrap: pretty; }
 .h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; font-weight: 650; }
 .weich { color: var(--text-weich); }
 .klein { font-size: 16px; }
@@ -66,6 +71,8 @@ p { text-wrap: pretty; margin: 0; }
 .btn-rand:hover { background: var(--tinte); color: #fff; }
 .btn-hell { background: var(--zitrone); color: var(--tinte); }
 .btn-hell:hover { background: #fff; color: var(--tinte); }
+.btn-rand-hell { border-color: #fff; color: #fff; }
+.btn-rand-hell:hover { background: #fff; color: var(--tinte); }
 .knoepfe { display: flex; gap: 12px; flex-wrap: wrap; }
 
 .punktliste { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }

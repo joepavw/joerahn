@@ -71,7 +71,7 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
 
   <article>
-    <header class="kopfbereich band-minze">
+    <header class="kopfbereich band-farbe">
       <div class="innen">
         <nav class="pfad" aria-label="Brotkrumen">
           <a href="/">Startseite</a>
@@ -91,8 +91,8 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
             </div>
             {!istBlog && (
               <div class="knoepfe">
-                <a href="/kontakt/" class="btn btn-voll">Anfrage stellen</a>
-                <a href={`tel:${person.telefon.link}`} class="btn btn-rand">{person.telefon.anzeige}</a>
+                <a href="/kontakt/" class="btn btn-hell">Anfrage stellen</a>
+                <a href={`tel:${person.telefon.link}`} class="btn btn-rand-hell">{person.telefon.anzeige}</a>
               </div>
             )}
           </div>
@@ -199,7 +199,10 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
   .kopfbereich { border-radius: 0 0 var(--rund) var(--rund); }
   .kopfbereich .innen { padding-top: 28px; padding-bottom: clamp(40px, 6vw, 72px); }
   .pfad { display: flex; gap: 10px; flex-wrap: wrap; font-size: 15px; color: var(--text-leise); margin-bottom: clamp(32px, 5vw, 64px); }
-  .pfad a { color: var(--text-leise); }
+  .pfad a { color: #cfe9e3; }
+  .kopfbereich .pfad { color: #cfe9e3; }
+  .antwort { color: var(--text); }
+  .antwort a { color: var(--text-leise) !important; }
   .kopf-raster.mit-bild { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; align-items: start; }
   .frage { max-width: 22ch; }
   /* Die Antwortleiste ist das Erkennungszeichen der Seite: Frage oben,
@@ -210,7 +213,7 @@ const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : nu
   .beleg a { color: var(--text-leise); }
   .portrait { margin: 0; }
   .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 999px 999px var(--rund) var(--rund); }
-  .portrait figcaption { font-size: 14.5px; color: var(--text-leise); margin-top: 10px; }
+  .portrait figcaption { font-size: 14.5px; color: #cfe9e3; margin-top: 10px; text-align: center; }
 
   .inhalt { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding-top: 0; align-items: start; }
   .marginal, .text { padding-top: clamp(40px, 5vw, 72px); }
