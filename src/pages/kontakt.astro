@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { person } from '../data/site';
+import { ids, websiteSchema, personSchema, firmaSchema } from '../lib/schema';
+const id = ids(Astro.site);
+const url = new URL('/kontakt/', Astro.site).href;
+const schema = { '@context': 'https://schema.org', '@graph': [
+  websiteSchema(Astro.site), personSchema(Astro.site), firmaSchema(Astro.site),
+  { '@type': 'ContactPage', '@id': url, url, name: 'Kontakt zu Joe Rahn', inLanguage: 'de', isPartOf: { '@id': id.website }, about: { '@id': id.person } },
+] };
+---
+<Base title="Kontakt zu Joe Rahn: E-Mail, Telefon, Anschrift" description="So erreichen Sie Joe Rahn: per E-Mail an mail@joerahn.com oder telefonisch. Anfragen zu GEO/AEO-Beratung, Podcasts, Fachtexten und Sprecheraufträgen.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <div class="innen stack" style="gap:28px">
+    <span class="eyebrow">Kontakt</span>
+    <h1 class="h2">Wie erreiche ich Joe Rahn?</h1>
+    <p class="gross">Am schnellsten per E-Mail. Schreiben Sie kurz, worum es geht – Beratung, Podcast, Fachtext oder Sprecherauftrag – und bis wann Sie eine Antwort brauchen.</p>
+    <div class="karten">
+      <a class="karte" href={`mailto:${person.email}`}><span class="klein weich">E-Mail</span><strong>{person.email}</strong></a>
+      <a class="karte" href={`tel:${person.telefon.link}`}><span class="klein weich">Telefon</span><strong>{person.telefon.anzeige}</strong></a>
+      <div class="karte"><span class="klein weich">Anschrift</span><strong>{person.firma}</strong><span>{person.strasse}<br />{person.plz} {person.ort}</span></div>
+    </div>
+    <p class="klein weich">Diese Seite hat bewusst kein Kontaktformular: So werden keine Daten über ein Formular verarbeitet, und Ihre Nachricht landet direkt in meinem Postfach. Hinweise zum Umgang mit Ihren Daten finden Sie in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+  </div>
+</Base>
+<style>.gross { font-size: 20px; color: var(--text-weich); }</style>

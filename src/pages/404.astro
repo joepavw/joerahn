@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { navigation } from '../data/site';
+---
+<Base title="Seite nicht gefunden – Joe Rahn" description="Diese Seite gibt es nicht." noindex>
+  <div class="container prose">
+    <h1>Diese Seite gibt es nicht</h1>
+    <p>Vielleicht finden Sie hier, was Sie suchen:</p>
+    <ul>{navigation.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/kontakt/">Kontakt</a></li></ul>
+  </div>
+</Base>

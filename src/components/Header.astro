@@ -1,0 +1,87 @@
+---
+import { person, navigation } from '../data/site';
+---
+<header class="kopf" id="kopf">
+  <div class="kopf-innen">
+    <a href="/" class="marke">
+      <span class="signet" aria-hidden="true">JR</span>
+      <span class="marke-text">
+        <span class="marke-name">{person.name}</span>
+        <span class="marke-claim">{person.rolle}</span>
+      </span>
+    </a>
+    <div class="aktionen">
+      <a href="/kontakt/" class="termin">Kontakt</a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="strich oben" d="M4 7h16" /><path class="strich mitte" d="M4 12h16" /><path class="strich unten" d="M4 17h16" />
+        </svg>
+      </button>
+    </div>
+    <nav id="hauptmenue" aria-label="Hauptnavigation">
+      {navigation.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var kopf = document.getElementById('kopf');
+    var knopf = document.getElementById('burger');
+    var menue = document.getElementById('hauptmenue');
+    if (!kopf || !knopf || !menue) return;
+    kopf.classList.add('hat-js');
+    function setze(offen) {
+      kopf.classList.toggle('offen', offen);
+      knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+      knopf.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
+    }
+    knopf.addEventListener('click', function () { setze(!kopf.classList.contains('offen')); });
+    menue.addEventListener('click', function (e) { if (e.target.closest('a')) setze(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && kopf.classList.contains('offen')) { setze(false); knopf.focus(); }
+    });
+  })();
+</script>
+
+<style>
+  .kopf { position: sticky; top: 0; z-index: 10; background: rgba(246, 243, 236, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linie); }
+  .kopf-innen { max-width: 1400px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+  .marke { display: flex; align-items: center; gap: 12px; color: var(--navy); margin-right: auto; }
+  .marke:hover { text-decoration: none; }
+  .signet { width: 44px; height: 44px; border-radius: 12px; background: var(--navy); color: #f6f3ec; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 700; font-size: 19px; flex: none; }
+  .marke-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .marke-name { font-family: var(--serif); font-weight: 700; font-size: 20px; }
+  .marke-claim { font-size: 13px; color: var(--text-leise); letter-spacing: 0.04em; }
+  nav { display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: center; font-size: 15px; font-weight: 600; order: 2; }
+  nav a { color: var(--text); }
+  .aktionen { display: flex; align-items: center; gap: 10px; order: 3; }
+  .termin { color: #fff; background: var(--navy); padding: 6px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+  .termin:hover { background: var(--navy-hell); color: #fff; text-decoration: none; }
+  .burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; background: transparent; border: 1.5px solid var(--navy); border-radius: 12px; color: var(--navy); cursor: pointer; padding: 0; }
+  .strich { transition: transform 0.2s ease, opacity 0.2s ease; transform-origin: 12px 12px; }
+
+  /* Breite Bildschirme: Kopfzeile bleibt immer einzeilig, auch bevor die Schrift geladen ist. */
+  @media (min-width: 1181px) {
+    .kopf-innen { flex-wrap: nowrap; }
+    nav { flex-wrap: nowrap; white-space: nowrap; }
+    .marke { flex: none; }
+  }
+
+  /* Schmale Bildschirme: Menü hinter dem Hamburger-Knopf */
+  @media (max-width: 1180px) {
+    .kopf-innen { padding: 10px 16px; }
+    .burger { display: flex; }
+    .aktionen { order: 2; }
+    nav { order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; font-size: 17px; padding-bottom: 6px; }
+    nav a { padding: 13px 4px; border-top: 1px solid var(--linie-weich); }
+    nav a:hover { text-decoration: none; color: var(--akzent-dunkel); }
+    /* Ohne JavaScript bleibt das Menü einfach sichtbar. */
+    .hat-js:not(.offen) nav { display: none; }
+    .offen :global(.oben) { transform: translateY(5px) rotate(45deg); }
+    .offen :global(.mitte) { opacity: 0; }
+    .offen :global(.unten) { transform: translateY(-5px) rotate(-45deg); }
+    .offen { max-height: 100vh; overflow-y: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .strich { transition: none; } }
+</style>

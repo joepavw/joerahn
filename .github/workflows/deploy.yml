@@ -1,0 +1,54 @@
+name: Build und Upload zu All-Inkl
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  # Laufende Uploads nicht abbrechen: der nächste wartet, bis der vorige fertig ist.
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # Bis zur Freigabe der neuen Seite wird nur von Hand hochgeladen:
+      # Actions → „Build und Upload zu All-Inkl“ → „Run workflow“. Ein Push baut
+      # nur. Nach dem Livegang die Bedingung auf  env.FTP_SERVER != ''  kürzen,
+      # dann lädt jeder Push automatisch hoch.
+      - name: Upload per FTPS
+        if: env.FTP_SERVER != '' && github.event_name == 'workflow_dispatch'
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        # lftp statt FTP-Deploy-Action: All-Inkl verlangt, dass die
+        # Datenverbindung die TLS-Sitzung wiederverwendet. Die Action kann das
+        # nicht und bricht mit ECONNRESET ab. Es wird nur hochgeladen, auf dem
+        # Server wird nichts gelöscht.
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_SERVER" -e "
+            set cmd:fail-exit true;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            set ssl:ca-file /etc/ssl/certs/ca-certificates.crt;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mirror --reverse --verbose --parallel=2 ./dist/ ./;
+            bye"

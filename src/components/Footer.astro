@@ -1,0 +1,24 @@
+---
+import { person } from '../data/site';
+import { seiten } from '../data/seiten';
+const ohneBlog = seiten.filter((s) => s.typ !== 'blog');
+---
+<footer>
+  <nav class="seitenlinks" aria-label="Alle Seiten">
+    {ohneBlog.map((s) => <a href={`/${s.slug}/`}>{s.nav}</a>)}
+    <a href="/blog/">Blog</a>
+    <a href="/kontakt/">Kontakt</a>
+  </nav>
+  <div class="fuss">
+    <span>© {person.name} · {person.firmaVoll} · {person.ort}, {person.region}</span>
+    <div class="links"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--linie); }
+  .seitenlinks { max-width: 1200px; margin: 0 auto; padding: 28px 24px 0; display: flex; gap: 8px 24px; flex-wrap: wrap; font-size: 16px; font-weight: 600; }
+  .seitenlinks a { color: var(--text); }
+  .fuss { max-width: 1200px; margin: 0 auto; padding: 20px 24px 28px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: var(--text-leise); }
+  .links { display: flex; gap: 20px; }
+</style>

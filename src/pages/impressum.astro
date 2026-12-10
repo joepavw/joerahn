@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { person } from '../data/site';
+---
+<Base title="Impressum – Joe Rahn" description="Impressum der Website joerahn.com, Pet & VoiceWorker UG (haftungsbeschränkt), Hesel." noindex>
+  <div class="container prose">
+    <h1>Impressum</h1>
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>{person.firmaVoll}<br />{person.strasse}<br />{person.plz} {person.ort}</p>
+    <h2>Vertreten durch</h2>
+    <p>Geschäftsführer: {person.nameVoll} ({person.name})</p>
+    <h2>Kontakt</h2>
+    <p>Telefon: {person.telefon.anzeige}<br />E-Mail: <a href={`mailto:${person.email}`}>{person.email}</a></p>
+    <h2>Registereintrag</h2>
+    <p>Eintragung im Handelsregister<br />Registergericht: {person.registergericht}<br />Registernummer: {person.registernummer}</p>
+    <h2>Umsatzsteuer-ID</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {person.ustId}</p>
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>{person.nameVoll}, Anschrift wie oben</p>
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </div>
+</Base>

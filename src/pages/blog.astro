@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { blog } from '../data/seiten';
+import { ids, websiteSchema, personSchema, firmaSchema } from '../lib/schema';
+const id = ids(Astro.site);
+const url = new URL('/blog/', Astro.site).href;
+const jahr = (iso?: string) => (iso ? iso.slice(0, 4) : '');
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    websiteSchema(Astro.site), personSchema(Astro.site), firmaSchema(Astro.site),
+    { '@type': 'Blog', '@id': url, url, name: 'Blog von Joe Rahn', inLanguage: 'de', author: { '@id': id.person }, isPartOf: { '@id': id.website },
+      blogPost: blog.map((b) => ({ '@type': 'BlogPosting', headline: b.h1, url: new URL(`/${b.slug}/`, Astro.site).href, datePublished: b.datum })) },
+  ],
+};
+---
+<Base title="Blog: Suche, KI-Antworten und Online-Marketing | Joe Rahn" description="Beiträge von Joe Rahn zu Suchmaschinen, KI-Antworten, Social Media und Online-Marketing – mit Quellen und Datum des Standes.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <div class="innen stack" style="gap:28px">
+    <span class="eyebrow">Blog</span>
+    <h1 class="h2">Beiträge zu Suche, KI-Antworten und Online-Marketing</h1>
+    <p class="weich" style="max-width:780px">Ältere Beiträge habe ich vollständig überarbeitet, statt sie zu löschen. Bei jedem Beitrag stehen das Datum der ersten Veröffentlichung und der Stand der Überarbeitung.</p>
+    <div class="karten">
+      {blog.map((b) => (
+        <a href={`/${b.slug}/`} class="karte">
+          <span class="klein weich">Erstveröffentlichung {jahr(b.datum)} · überarbeitet 2026</span>
+          <strong>{b.h1}</strong>
+          <span class="klein weich">{b.teaser}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

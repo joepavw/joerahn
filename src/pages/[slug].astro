@@ -1,0 +1,223 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { person } from '../data/site';
+import { seiten, seiteNach, stand, standIso, type Seite } from '../data/seiten';
+import { ids, personSchema, firmaSchema, websiteSchema } from '../lib/schema';
+import { neuesteFolge } from '../lib/podcast';
+import portrait from '../assets/joe-rahn.jpg';
+
+export function getStaticPaths() {
+  return seiten.map((seite) => ({ params: { slug: seite.slug }, props: { seite } }));
+}
+
+const { seite } = Astro.props as { seite: Seite };
+const id = ids(Astro.site);
+const url = new URL(`/${seite.slug}/`, Astro.site).href;
+const istBlog = seite.typ === 'blog';
+const istPerson = seite.typ === 'person';
+const bildGross = await getImage({ src: portrait, width: 800, format: 'jpg' });
+const datumText = (iso: string) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': istPerson ? 'ProfilePage' : istBlog ? 'BlogPosting' : 'WebPage',
+    '@id': url,
+    url,
+    ...(istBlog ? { headline: seite.h1, mainEntityOfPage: url, datePublished: seite.datum } : { name: seite.h1 }),
+    description: seite.description,
+    inLanguage: 'de',
+    dateModified: standIso,
+    isPartOf: { '@id': id.website },
+    author: { '@id': id.person },
+    publisher: { '@id': id.firma },
+    ...(istPerson ? { mainEntity: { '@id': id.person } } : { about: { '@id': id.person } }),
+    ...(seite.quellen ? { citation: seite.quellen.map((q) => q.url) } : {}),
+  },
+  personSchema(Astro.site, bildGross.src),
+  firmaSchema(Astro.site),
+  websiteSchema(Astro.site),
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Startseite', item: id.start },
+      ...(istBlog ? [{ '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', Astro.site).href }] : []),
+      { '@type': 'ListItem', position: istBlog ? 3 : 2, name: seite.nav, item: url },
+    ],
+  },
+];
+if (seite.faq.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: seite.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+if (seite.typ === 'leistung') {
+  graph.push({
+    '@type': 'Service',
+    name: seite.nav,
+    description: seite.description,
+    provider: { '@id': id.firma },
+    areaServed: ['DE', 'AT', 'CH'],
+    url,
+  });
+}
+const schema = { '@context': 'https://schema.org', '@graph': graph };
+const verwandt = seite.verwandt.map(seiteNach);
+const folge = seite.slug === 'podcasts-journalismus' ? await neuesteFolge() : null;
+---
+<Base title={seite.title} description={seite.description} typ={istBlog ? 'article' : istPerson ? 'profile' : 'website'}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <article>
+    <header class="kopfbereich">
+      <div class="innen">
+        <nav class="pfad" aria-label="Brotkrumen">
+          <a href="/">Startseite</a>
+          {istBlog && <><span aria-hidden="true">›</span><a href="/blog/">Blog</a></>}
+          <span aria-hidden="true">›</span><span aria-current="page">{seite.nav}</span>
+        </nav>
+        <div class={istPerson ? 'kopf-raster mit-bild' : 'kopf-raster'}>
+          <div class="stack" style="gap:20px">
+            <span class="eyebrow">{seite.eyebrow}</span>
+            <h1>{seite.h1}</h1>
+            {istBlog && seite.datum && (
+              <p class="klein weich">
+                Von <a href="/ueber-mich/">{person.name}</a> · Erstveröffentlichung <time datetime={seite.datum}>{datumText(seite.datum)}</time> · vollständig überarbeitet am <time datetime={standIso}>{datumText(standIso)}</time>
+              </p>
+            )}
+            <div class="kurz">
+              <strong>Kurz gesagt</strong>
+              <p>{seite.kurz}</p>
+            </div>
+            {!istBlog && (
+              <div class="knoepfe">
+                <a href="/kontakt/" class="btn btn-navy">Anfrage stellen</a>
+                <a href={`tel:${person.telefon.link}`} class="btn btn-outline">{person.telefon.anzeige}</a>
+              </div>
+            )}
+          </div>
+          {istPerson && <Image src={portrait} alt="Porträt von Joe Rahn" class="bild kopfbild" widths={[400, 700]} sizes="(max-width: 900px) 92vw, 420px" loading="eager" />}
+        </div>
+      </div>
+    </header>
+
+    <section class="band-weiss">
+      <div class="innen text">
+        {seite.abschnitte.map((a) => (
+          <section class="abschnitt">
+            <h2>{a.h}</h2>
+            {a.p?.map((absatz) => <p>{absatz}</p>)}
+            {a.liste && <ul class="punktliste">{a.liste.map((l) => <li><span>{l}</span></li>)}</ul>}
+          </section>
+        ))}
+        {seite.slug === 'podcasts-journalismus' && (
+          <section class="abschnitt">
+            <h2>Aktuelle Folge der Napfgespräche</h2>
+            {folge ? (
+              <div class="folge">
+                <span class="klein"><time datetime={folge.datumIso}>{folge.datum}</time>{folge.dauer && ` · ${folge.dauer}`}</span>
+                <h3>{folge.titel}</h3>
+                <p class="klein"><a href={folge.link} rel="noopener" target="_blank">Folge anhören</a> · <a href="https://napfgespraeche.podigee.io/" rel="noopener" target="_blank">Alle Folgen</a></p>
+              </div>
+            ) : (
+              <p><a href="https://napfgespraeche.podigee.io/" rel="noopener" target="_blank">Zu den Folgen der Napfgespräche</a></p>
+            )}
+          </section>
+        )}
+        {seite.quellen && (
+          <section class="abschnitt">
+            <h2>Quellen</h2>
+            <ul class="punktliste">{seite.quellen.map((q) => <li><a href={q.url} rel="noopener nofollow" target="_blank">{q.t}</a></li>)}</ul>
+          </section>
+        )}
+      </div>
+    </section>
+
+    {seite.faq.length > 0 && (
+      <section>
+        <div class="innen text">
+          <h2 class="h2 klein-h2">Häufige Fragen</h2>
+          <div class="faq">
+            {seite.faq.map((f) => (
+              <div class="frage">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="band-sand">
+      <div class="innen autorbereich">
+        <div class="autor">
+          <Image src={portrait} alt="Joe Rahn" width={88} height={88} densities={[1, 2, 3]} class="autorbild" />
+          <div class="stack" style="gap:4px">
+            <span class="klein weich">Text und fachliche Verantwortung</span>
+            <strong class="autorname"><a href="/ueber-mich/">{person.name}</a></strong>
+            <span class="klein">GEO/AEO-Stratege, Journalist, Tierpsychologe und Diätetiker · {person.ort}</span>
+            <span class="klein weich">Stand: {stand}</span>
+          </div>
+        </div>
+        <div class="stack" style="gap:12px">
+          <h2 class="h2 klein-h2">Sprechen wir darüber</h2>
+          <p class="weich">Schreiben Sie kurz, worum es geht. Sie erhalten eine persönliche Antwort.</p>
+          <div class="knoepfe">
+            <a href={`mailto:${person.email}`} class="btn btn-navy">{person.email}</a>
+            <a href={`tel:${person.telefon.link}`} class="btn btn-outline">{person.telefon.anzeige}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="innen stack" style="gap:24px">
+        <h2 class="h2 klein-h2">Das könnte Sie auch interessieren</h2>
+        <div class="karten">
+          {verwandt.map((v) => (
+            <a href={`/${v.slug}/`} class="karte">
+              <strong>{v.nav}</strong>
+              <span class="klein weich">{v.teaser}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .kopfbereich .innen { padding-top: 32px; }
+  .pfad { display: flex; gap: 8px; flex-wrap: wrap; font-size: 15px; color: var(--text-leise); margin-bottom: 28px; }
+  .kopf-raster.mit-bild { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .kopf-raster:not(.mit-bild) { max-width: 860px; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; color: var(--navy); }
+  .kurz { background: #fff; border: 1px solid var(--linie); border-left: 5px solid var(--akzent); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; }
+  .kurz strong { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--akzent-dunkel); }
+  .kurz p { font-size: 19px; }
+  .kopf-raster :global(.kopfbild) { aspect-ratio: 4 / 5; height: auto; max-height: 520px; }
+  .text > * { max-width: 860px; }
+  .abschnitt { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+  .abschnitt:last-child { margin-bottom: 0; }
+  .abschnitt h2 { font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); line-height: 1.2; color: var(--navy); }
+  .abschnitt .punktliste li { font-size: 17.5px; }
+  .folge { background: var(--navy); color: #eef0e6; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .folge h3 { font-family: var(--serif); font-size: 23px; line-height: 1.25; color: #fff; }
+  .folge a { color: var(--akzent-hell); text-decoration: underline; }
+  .klein-h2 { font-size: clamp(26px, 3.2vw, 36px); }
+  .faq { display: flex; flex-direction: column; margin-top: 16px; }
+  .frage { padding: 20px 0; border-top: 1px solid var(--linie-weich); display: flex; flex-direction: column; gap: 6px; }
+  .frage h3 { font-size: 20px; color: var(--navy); }
+  .autorbereich { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px; align-items: center; }
+  .autor { display: flex; gap: 20px; align-items: center; }
+  .autor :global(.autorbild) { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: top; flex: none; }
+  .autorname { font-family: var(--serif); font-size: 22px; }
+  .autorname a { color: var(--navy); }
+  @media (max-width: 860px) {
+    .kopf-raster.mit-bild { grid-template-columns: 1fr; }
+    .kopf-raster :global(.kopfbild) { aspect-ratio: 1 / 1; max-width: 360px; }
+  }
+</style>
